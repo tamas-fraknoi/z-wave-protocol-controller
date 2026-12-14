@@ -79,6 +79,14 @@ DEFINE_ATTRIBUTE(ATTRIBUTE_LAST_TX_TICKS, 0x0024)
 DEFINE_ATTRIBUTE(ATTRIBUTE_LAST_NUMBER_OF_REPEATERS, 0x0025)
 ///< Last TX power used for transmission to this node (int8_t; 127 = not available). Updated on successful TX.
 DEFINE_ATTRIBUTE(ATTRIBUTE_LAST_TX_POWER, 0x0026)
+///< A return route request (priority assign or delete) that is held until a sleeping
+/// node wakes up. Several can exist under a NodeID, one per operation. Byte array,
+/// see return_route_requests.cpp for the layout.
+DEFINE_ATTRIBUTE(ATTRIBUTE_PENDING_RETURN_ROUTE_REQUEST, 0x0027)
+///< A priority return route that ZPC assigned to a node, one per destination.
+/// ZPC's own record: the node does not report it. Byte array, see
+/// priority_return_route_records.cpp for the layout.
+DEFINE_ATTRIBUTE(ATTRIBUTE_PRIORITY_RETURN_ROUTE_RECORD, 0x0028)
 ///< This is the protocol used for including a node. zwave_protocol_t
 DEFINE_ATTRIBUTE(ATTRIBUTE_ZWAVE_INCLUSION_PROTOCOL, 0x0010)
 ///< This is a token shown if a node is S2 capable. No value, it's a token
